@@ -10,12 +10,12 @@ Base Laravel project for starting new projects without repeating the setup.
 
 ## Start a new project
 
-1. Clone the template with the new project name:
-   git clone <template-repo-url> project-name
-   cd project-name
+1. On GitHub, open the template repository and click "Use this template",
+   then "Create a new repository" and choose the new project name.
 
-2. Remove the template's Git history and start fresh (or point origin to a new repo):
-   git remote set-url origin <new-repo-url>
+2. Clone the new repository:
+   git clone <new-repo-url> project-name
+   cd project-name
 
 3. Install dependencies and prepare the environment:
    composer install
