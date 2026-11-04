@@ -26,3 +26,6 @@ Base Laravel project for starting new projects without repeating the setup.
 
 5. Run the migrations:
    php artisan migrate
+
+
+- PHP extensions pdo_sqlite and sqlite3 (needed to run the tests; enable them in php.ini)
