@@ -29,3 +29,26 @@ Base Laravel project for starting new projects without repeating the setup.
 
 
 - PHP extensions pdo_sqlite and sqlite3 (needed to run the tests; enable them in php.ini)
+
+## Conventions
+
+Where each kind of code goes:
+
+- Input validation: Form Requests in `app/Http/Requests`
+  (`php artisan make:request NameRequest`)
+- Request handling: Controllers in `app/Http/Controllers`
+  (`php artisan make:controller NameController`)
+- Business logic: Services in `app/Services` (create the class manually)
+- JSON response shape: Resources in `app/Http/Resources`
+  (`php artisan make:resource NameResource`)
+- Database structure: Migrations in `database/migrations`
+  (`php artisan make:migration create_names_table`)
+
+Rules:
+
+- Controllers stay short: receive the request, call a service, return a response.
+- Validation lives in Form Requests, never in controllers.
+- Services never read the HTTP request directly. They receive plain values.
+- API responses go through Resources.
+- Every service has at least one test in `tests/Unit`.
+- Before committing, run `php vendor/bin/pint` and `php artisan test`.
