@@ -9,7 +9,7 @@ class ExampleServiceTest extends TestCase
 {
     public function test_it_greets_by_name(): void
     {
-        $service = new ExampleService();
+        $service = new ExampleService;
 
         $this->assertSame('Hello, Sara', $service->greet('Sara'));
     }
