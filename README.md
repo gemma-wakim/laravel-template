@@ -21,14 +21,13 @@ Base Laravel project for starting new projects without repeating the setup.
    composer install
    copy .env.example .env
    php artisan key:generate
+   php artisan jwt:secret
 
 4. Edit .env: set APP_NAME and DB_DATABASE, then create the empty database.
 
 5. Run the migrations:
    php artisan migrate
 
-
-- PHP extensions pdo_sqlite and sqlite3 (needed to run the tests; enable them in php.ini)
 
 ## Conventions
 
@@ -52,3 +51,6 @@ Rules:
 - API responses go through Resources.
 - Every service has at least one test in `tests/Unit`.
 - Before committing, run `php vendor/bin/pint` and `php artisan test`.
+
+
+- PHP extensions pdo_sqlite, sqlite3 and sodium (enable them in php.ini)
