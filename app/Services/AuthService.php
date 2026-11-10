@@ -17,4 +17,18 @@ class AuthService
             'token' => $token,
         ];
     }
+
+    public function login(array $credentials): ?array
+    {
+        $token = auth('api')->attempt($credentials);
+
+        if (! $token) {
+            return null;
+        }
+
+        return [
+            'user' => auth('api')->user(),
+            'token' => $token,
+        ];
+    }
 }
