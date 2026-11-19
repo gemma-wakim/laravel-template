@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\User;
+use PHPOpenSourceSaver\JWTAuth\Exceptions\JWTException;
 
 class AuthService
 {
@@ -30,5 +31,19 @@ class AuthService
             'user' => auth('api')->user(),
             'token' => $token,
         ];
+    }
+
+    public function refresh(): ?string
+    {
+        try {
+            return auth('api')->refresh();
+        } catch (JWTException) {
+            return null;
+        }
+    }
+
+    public function logout(): void
+    {
+        auth('api')->logout();
     }
 }

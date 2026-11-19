@@ -51,4 +51,31 @@ class AuthController extends Controller
             'data' => new UserResource($request->user('api')),
         ]);
     }
+
+    public function refresh(): JsonResponse
+    {
+        $token = $this->authService->refresh();
+
+        if (! $token) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid or expired token',
+            ], 401);
+        }
+
+        return response()->json([
+            'success' => true,
+            'token' => $token,
+        ]);
+    }
+
+    public function logout(): JsonResponse
+    {
+        $this->authService->logout();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Logged out',
+        ]);
+    }
 }
